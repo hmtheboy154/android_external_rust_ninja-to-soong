@@ -245,8 +245,9 @@ impl Project for Mesa3DRpi {
         {
             libs.push("libsync");
         }
-        if target.ends_with("libbroadcom_cle.a") || target.ends_with("libmesa_util.a") {
+        if target.ends_with("libbroadcom_cle.a") || target.ends_with("libmesa_util.a") || target.ends_with("libxmlconfig.a") {
             libs.push("libz");
+            libs.push("libexpat");
         }
         if target.starts_with("src/broadcom/vulkan") || target.ends_with("libvulkan_lite_runtime.a")
         {
@@ -302,6 +303,7 @@ impl Project for Mesa3DRpi {
         !file_name.ends_with(".o")
             && !file_name.ends_with(".def")
             && !file_name.contains("libdrm")
+            && !file_name.contains("expat")
             && !target.starts_with("src/android_stub")
     }
 }

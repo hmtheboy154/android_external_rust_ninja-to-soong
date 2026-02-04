@@ -73,6 +73,7 @@ cc_library_shared {
     shared_libs: [
         "libcutils",
         "libdrm",
+        "libexpat",
         "libhardware",
         "liblog",
         "libnativewindow",
@@ -145,11 +146,15 @@ cc_library_static {
     cflags: [
         "-DDATADIR=\"/usr/local/share\"",
         "-DSYSCONFDIR=\"/system/vendor/etc\"",
-        "-DWITH_XMLCONFIG=0",
+        "-DWITH_XMLCONFIG=1",
         "-Werror=gnu-empty-initializer",
         "-Werror=pointer-arith",
         "-Werror=vla",
         "-pthread",
+    ],
+    shared_libs: [
+        "libexpat",
+        "libz",
     ],
     local_include_dirs: [
         "include",
@@ -282,7 +287,10 @@ cc_library_static {
         "-pthread",
         "-std=c++17",
     ],
-    shared_libs: ["libz"],
+    shared_libs: [
+        "libexpat",
+        "libz",
+    ],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -1890,8 +1898,14 @@ cc_library_static {
 cc_library_static {
     name: "mesa3d-rpi_src_broadcom_cle_libbroadcom_cle_a",
     srcs: ["src/broadcom/cle/v3d_decoder.c"],
-    cflags: ["-Wno-override-init"],
-    shared_libs: ["libz"],
+    cflags: [
+        "-DWITH_LIBEXPAT=1",
+        "-Wno-override-init",
+    ],
+    shared_libs: [
+        "libexpat",
+        "libz",
+    ],
     local_include_dirs: [
         "include",
         "meson_generated/src",
@@ -1942,6 +1956,7 @@ cc_library_shared {
     shared_libs: [
         "libcutils",
         "libdrm",
+        "libexpat",
         "libhardware",
         "liblog",
         "libnativewindow",
@@ -1974,6 +1989,7 @@ cc_library_shared {
     shared_libs: [
         "libcutils",
         "libdrm",
+        "libexpat",
         "libgallium_dri",
         "libgbm_mesa",
         "libhardware",
@@ -2042,6 +2058,7 @@ cc_library_shared {
     shared_libs: [
         "libcutils",
         "libdrm",
+        "libexpat",
         "libgallium_dri",
         "libhardware",
         "liblog",
@@ -2139,6 +2156,7 @@ cc_library_shared {
     shared_libs: [
         "libcutils",
         "libdrm",
+        "libexpat",
         "libhardware",
         "liblog",
         "libnativewindow",
@@ -2281,6 +2299,7 @@ cc_library_static {
         "src/vulkan/runtime/vk_pipeline_cache.c",
         "src/vulkan/runtime/vk_shader.c",
         "src/vulkan/runtime/vk_shader_module.c",
+        "src/vulkan/runtime/vk_texcompress_astc.c",
         "src/vulkan/runtime/vk_texcompress_etc2.c",
     ],
     cflags: [
@@ -2503,6 +2522,7 @@ cc_library_static {
         "src/vulkan/runtime/vk_sync_dummy.c",
         "src/vulkan/runtime/vk_sync_timeline.c",
         "src/vulkan/runtime/vk_synchronization.c",
+        "src/vulkan/runtime/vk_texcompress_astc.c",
         "src/vulkan/runtime/vk_texcompress_etc2.c",
         "src/vulkan/runtime/vk_video.c",
         "src/vulkan/runtime/vk_ycbcr_conversion.c",
@@ -2630,6 +2650,7 @@ cc_library_static {
         "src/vulkan/runtime/vk_sync_dummy.c",
         "src/vulkan/runtime/vk_sync_timeline.c",
         "src/vulkan/runtime/vk_synchronization.c",
+        "src/vulkan/runtime/vk_texcompress_astc.c",
         "src/vulkan/runtime/vk_texcompress_etc2.c",
         "src/vulkan/runtime/vk_video.c",
         "src/vulkan/runtime/vk_ycbcr_conversion.c",

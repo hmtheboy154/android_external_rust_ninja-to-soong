@@ -35,6 +35,7 @@ meson setup \
     -Dcpp_rtti=false \
     -Dlmsensors=disabled \
     -Dandroid-libbacktrace=disabled \
+	-Dxmlconfig=enabled	\
     -Dstrip=true \
     --reconfigure \
     --wipe \
